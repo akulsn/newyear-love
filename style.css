@@ -1,0 +1,199 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  height: 100vh;
+  background: radial-gradient(circle, #2a2440, #120f25);
+  font-family: 'Playfair Display', serif;
+  overflow: hidden;
+  color: white;
+}
+
+/* SCENES */
+.scene {
+  position: absolute;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+.scene.active {
+  display: flex;
+}
+
+/* COUNTDOWN */
+#timer {
+  font-size: 4rem;
+  letter-spacing: 6px;
+}
+
+/* NEW YEAR */
+h1 {
+  font-size: 3rem;
+  text-align: center;
+}
+
+/* HEARTS */
+#hearts {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+#hearts span {
+  position: absolute;
+  bottom: -80px;
+  font-size: 32px;
+  animation: floatUp linear infinite;
+  filter: drop-shadow(0 0 18px rgba(200,150,255,0.9));
+}
+@keyframes floatUp {
+  to {
+    transform: translateY(-120vh);
+    opacity: 0;
+  }
+}
+
+/* ENVELOPE */
+#envelope {
+  width: 360px;
+  height: 240px;
+  background: #eadfc8;
+  border-radius: 12px;
+  position: relative;
+  cursor: pointer;
+  box-shadow: 0 30px 80px rgba(0,0,0,0.45);
+}
+
+/* FRONT TEXT */
+#frontText {
+  position: absolute;
+  inset: 0;
+  background: #fffdf8;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.6rem;
+  color: #3b2a52;
+  border-radius: 12px;
+  z-index: 2;
+}
+
+#frontText small {
+  margin-top: 6px;
+  font-size: 0.9rem;
+  opacity: 0.7;
+}
+
+/* FLAP */
+#flap {
+  position: absolute;
+  top: 0;
+  width: 100%;
+  height: 120px;
+  background: #d6c9ad;
+  clip-path: polygon(0 0,100% 0,50% 100%);
+  transform-origin: top;
+  transition: transform 2.6s ease;
+  z-index: 3;
+}
+
+#envelope.open #frontText {
+  display: none;
+}
+#envelope.open #flap {
+  transform: rotateX(180deg);
+}
+
+/* LETTER */
+#letter {
+  position: absolute;
+  inset: 14px;
+  background:
+    linear-gradient(180deg, #fff9ea, #f1e4c8),
+    repeating-linear-gradient(
+      0deg,
+      rgba(0,0,0,0.03),
+      rgba(0,0,0,0.03) 1px,
+      transparent 1px,
+      transparent 6px
+    );
+  padding: 30px;
+  color: #2a1f14;
+  border-radius: 8px;
+  opacity: 0;
+  transform: translateY(60px);
+  transition: all 2.4s ease;
+  overflow-y: auto;
+  font-family: 'Cormorant Garamond', serif;
+}
+
+#envelope.open #letter {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+#letter p {
+  font-size: 1.35rem;
+  line-height: 2;
+  margin-bottom: 18px;
+}
+
+.hint {
+  font-style: italic;
+  opacity: 0.6;
+}
+
+/* GIFTS */
+.gifts {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 14px;
+  margin-top: 22px;
+}
+
+.gift {
+  height: 52px;
+  border-radius: 8px;
+  background:
+    linear-gradient(to right, transparent 44%, #b08cff 44%, #b08cff 56%, transparent 56%),
+    linear-gradient(to bottom, transparent 44%, #b08cff 44%, #b08cff 56%, transparent 56%),
+    #f3e6cc;
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(12px);
+  transition: all 0.8s ease;
+}
+
+.gift.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.gift.shake {
+  animation: shake 0.6s ease;
+  box-shadow: 0 0 20px rgba(176,140,255,0.8);
+}
+
+@keyframes shake {
+  0% { transform: translateX(0); }
+  25% { transform: translateX(-3px); }
+  50% { transform: translateX(3px); }
+  75% { transform: translateX(-2px); }
+  100% { transform: translateX(0); }
+}
+
+/* FINAL */
+.finalBox {
+  background: white;
+  color: #2a1f3d;
+  padding: 60px;
+  border-radius: 30px;
+  max-width: 700px;
+  text-align: center;
+}
+.big {
+  font-size: 1.4rem;
+}
